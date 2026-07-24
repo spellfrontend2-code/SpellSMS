@@ -1,0 +1,22 @@
+export const NavItems=[
+    {
+        name:"Home",
+        path:"/",
+    },
+    {
+        name:"About",
+        path:"/about",
+    },
+    {
+        name:"Services",
+        path:"/services",
+    },
+    {
+        name:"Reseller",
+        path:"/reseller",
+    },
+    {
+        name:"Contact",
+        path:"/contact",
+    },
+]
