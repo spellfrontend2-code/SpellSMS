@@ -2,21 +2,49 @@ import { Asterisk } from "lucide-react";
 import features from "../../assets/features.jpg";
 import { FeaturesData } from "../../constants/Features";
 import { Button } from "../ui/button";
+import { useNavigate } from "react-router-dom";
+
 function OurFeatures() {
+  const navigate = useNavigate();
+
   return (
-    <div className="flex flex-col gap-5 h-[500px] w-full ">
-      <div className="text-5xl font-bold tracking-wider text-[var(--color-primary)] h-[15%]">Our Features</div>
-      <div className="flex gap-5 h-[85%] w-full ">
-        <div className="flex flex-col justify-between h-full w-1/2 ">
-        <div className="h-[80%] w-full text-[var(--text-muted)] flex flex-col justify-between">
-            {
-            FeaturesData?.map((feature)=><p className=" text-base flex justify-start items-center"><Asterisk size={15}/>{feature}</p>)
-            }
-       </div>
-       <Button variant="primaryButton" className="h-[10%] w-[150px] hover:bg-[var(--color-accent)]">Order Services</Button>
+    <div className="flex flex-col w-full  text-justify">
+      <div className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-wider text-[var(--color-primary)]">
+        Our Features
+      </div>
+
+      <div className="flex flex-col-reverse md:flex-row gap-8 items-center">
+        <div className="w-full md:w-1/2 flex flex-col gap-8">
+          <div className="flex flex-col gap-4 text-[var(--text-muted)]">
+            {FeaturesData?.map((feature, index) => (
+              <div
+                key={index}
+                className="flex items-start gap-2 text-sm md:text-base"
+              >
+                <Asterisk
+                  size={16}
+                  className="mt-1 shrink-0 text-[var(--color-primary)]"
+                />
+                <span>{feature}</span>
+              </div>
+            ))}
+          </div>
+
+          <Button
+            variant="primaryButton"
+            className="py-5 w-full sm:w-[180px] hover:bg-[var(--color-accent)] text-sm md:text-base"
+            onClick={() => navigate("/contact")}
+          >
+            Order Services
+          </Button>
         </div>
-        <div className="h-full w-1/2 rounded-xl overflow-hidden ">
-          <img src={features} className="h-full w-full object-cover"/>
+
+        <div className="w-full md:w-1/2 rounded-xl overflow-hidden">
+          <img
+            src={features}
+            alt="Our Features"
+            className="w-full h-[250px] sm:h-[350px] lg:h-[500px] object-cover"
+          />
         </div>
       </div>
     </div>

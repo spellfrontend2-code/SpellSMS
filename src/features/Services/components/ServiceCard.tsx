@@ -1,41 +1,36 @@
 import { Mail, Phone } from "lucide-react";
 
-type ServiceCardProps = {
-  image: string;
-  title: string;
-  shortIntro: string;
-  description: string;
-  phone: string;
-  email: string;
-};
+// type ServiceCardProps = {
+//   image: string;
+//   title: string;
+//   shortIntro: string;
+//   description: string;
+//   phone: string;
+//   email: string;
+// };
 
 function ServiceCard({
-  image,
-  title,
-  shortIntro,
-  description,
-  phone,
-  email,
-}: ServiceCardProps) {
+ item
+}: any) {
   return (
-    <section className=" h-[400px] w-full rounded-2xl bg-[var(--bg-section-tint)] shadow-[var(--shadow-md)] p-10">
-      <div className="flex gap-12 items-center h-full w-full ">
+    <section className=" h-fit w-full rounded-2xl bg-[var(--bg-section-tint)] shadow-[var(--shadow-md)] p-5 lg:p-10 text-justify">
+      <div className="flex flex-col gap-12 items-center h-full w-full lg:flex-row ">
         {/* Left */}
-        <div className=" h-full w-2/3 ">
-          <h2 className="text-5xl font-bold text-[var(--color-primary)]">
-            {title}
+        <div className=" flex flex-col gap-5 justify-start h-full w-full lg:w-2/3 ">
+          <h2 className="text-3xl lg:text-5xl font-bold text-[var(--color-primary)]">
+            {item?.name}
           </h2>
 
-          <p className="text-base font-semibold text-[var(--color-accent)] leading-8">
-            {shortIntro}
+          <p className="text-sm lg:text-base font-semibold text-[var(--color-accent)] leading-8">
+            {item?.title}
           </p>
 
-          <p className="text-[var(--text-muted)] leading-8 text-justify">
-            {description}
+          <p className="text-sm lg:text-base text-[var(--text-muted)] leading-8 text-justify">
+            {item?.description}
           </p>
 
-          <div className="space-y-3 pt-4">
-            <div className="flex items-center gap-3">
+          <div className="space-y-3 pt-4 text-sm lg:text-base">
+            {item?.phone && <div className="flex items-center gap-3">
               <Phone
                 size={20}
                 className="text-[var(--color-primary)]"
@@ -46,11 +41,11 @@ function ServiceCard({
               </span>
 
               <span className="text-[var(--text-secondary)]">
-                {phone}
+                {item?.phone}
               </span>
-            </div>
+            </div>}
 
-            <div className="flex items-center gap-3">
+            {item?.email && <div className="flex items-center gap-3">
               <Mail
                 size={20}
                 className="text-[var(--color-primary)]"
@@ -61,17 +56,17 @@ function ServiceCard({
               </span>
 
               <span className="text-[var(--text-secondary)]">
-                {email}
+                {item?.email}
               </span>
-            </div>
+            </div>}
           </div>
         </div>
 
         {/* Right */}
-        <div className="flex justify-center h-full w-1/3 ">
+        <div className="flex justify-center h-[300px] w-full lg:w-1/3 ">
           <img
-            src={image}
-            alt={title}
+            src={item?.image}
+            alt={item?.title}
             className="w-full h-full object-cover"
           />
         </div>

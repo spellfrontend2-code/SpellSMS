@@ -1,0 +1,2 @@
+export const inputStyle =
+  "border bg-[var(--bg-card)] rounded-md px-1 text-base lg:text-lg lg:px-5 py-2 lg:py-3 w-full text-[var(--text-heading)] hover:border-[var(--color-primary)] focus:outline-none focus:ring-[0.5px] focus:ring-[var(--color-primary)]";

@@ -7,7 +7,7 @@ import { AboutUsData } from "../../../constants/AboutUs";
 import Hero from "../components/Hero";
 function Home() {
   return (
-    <div className="flex flex-col h-full w-full gap-10 py-10 px-50">
+    <div className="flex  h-full w-full gap-10 py-10 px-10 justify-center items-center flex-col md:px-20 lg:px-50">
       <Hero/>
      <AboutUsCard aboutData={AboutUsData[0]}/>
      <WhyChooseUs />

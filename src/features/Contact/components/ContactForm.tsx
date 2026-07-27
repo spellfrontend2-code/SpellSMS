@@ -1,8 +1,8 @@
 import { useForm } from "react-hook-form";
 import { Button } from "../../../components/ui/button";
 import { ContactData } from "../../../constants/AboutUs";
-const inputStyle =
-  "border border-[var(--color-primary)] rounded-md px-5 py-2 text-[var(--text-muted)] w-full";
+import { inputStyle } from "../../../styles/inputStyle";
+
 function ContactForm() {
   const { register, handleSubmit } = useForm({
     defaultValues: {
@@ -12,65 +12,164 @@ function ContactForm() {
       message: "",
     },
   });
+
   const onSubmit = (data: any) => {
     console.log(data);
   };
+
   return (
-    <div className="flex  h-[550px] w-[90%] gap-10 bg-[var(--bg-section-tint)] p-20 rounded-xl">
-      <div className="flex flex-col justify-between h-full w-[50%] ">
-        <div className=" h-[15%]"><h1 className="text-center text-3xl font-extrabold text-[var(--color-primary)] tracking-wider">
-          Drop Us A Message For Any Query
-        </h1>
-        <p className="text-center text-sm font-semibold text-[var(--text-muted)] tracking-wider">
-          Any enquiry related to order and queries? Please message us !!{" "}
-        </p></div>
-        <div className="flex flex-col justify-between h-[70%] w-full">
-          {ContactData?.map((contact) => {
+    <div
+      className="
+        flex flex-col 
+        w-full 
+        gap-10 
+        bg-[var(--bg-section-tint)] 
+        p-6 
+        rounded-xl
+        md:p-10
+        lg:p-20
+        md:h-auto
+        lg:h-[650px]
+        md:flex-row
+      "
+    >
+      <div
+        className="
+          flex flex-col 
+          w-full
+          gap-8
+          md:w-1/2
+        "
+      >
+        <div>
+          <h1
+            className="
+              text-2xl
+              font-extrabold 
+              text-[var(--color-primary)] 
+              tracking-wider
+              lg:text-3xl
+            "
+          >
+            Drop Us A Message For Any Query
+          </h1>
+
+          <p
+            className="
+              mt-3
+              text-sm 
+              font-semibold 
+              text-[var(--text-muted)] 
+              tracking-wider
+            "
+          >
+            Any enquiry related to order and queries? Please message us !!
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          {ContactData?.map((contact, index) => {
             const Icon = contact.icon;
+
             return (
-              <div className="flex items-center gap-3">
-                <div className="text-[var(--text-muted)] h-15 w-15 bg-gray-100 flex items-center justify-center rounded-lg">
+              <div 
+                key={index}
+                className="flex items-center gap-4"
+              >
+                <div
+                  className="
+                    flex 
+                    items-center 
+                    justify-center 
+                    h-12 
+                    w-12
+                    md:h-15 
+                    md:w-15
+                    bg-[var(--bg-card)] 
+                    rounded-lg
+                    shrink-0
+                  "
+                >
                   <Icon color="var(--color-primary)" />
                 </div>
 
-                <div className="">
-                  <h1 className="font-bold text-xl text-[var(--color-accent)]">
+                <div>
+                  <h1
+                    className="
+                      font-bold 
+                      text-lg
+                      lg:text-xl
+                      text-[var(--color-accent)]
+                    "
+                  >
                     {contact?.title}
                   </h1>
-                  <p className="">{contact?.info}</p>
+
+                  <p className="text-sm lg:text-base">
+                    {contact?.info}
+                  </p>
                 </div>
               </div>
             );
-          })}{" "}
+          })}
         </div>
       </div>
-      <div className="flex flex-col justify-between h-full w-[50%] ">
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
-          <div className="flex flex-col">
+
+      {/* Form */}
+      <div
+        className="
+          w-full
+          md:w-1/2
+        "
+      >
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex flex-col gap-5"
+        >
+          <div className="flex flex-col gap-1">
             <label>Name</label>
-            <input type="text" {...register("name")} className={inputStyle} />
+            <input
+              type="text"
+              {...register("name")}
+              placeholder="Your Name"
+              className={inputStyle}
+            />
           </div>
-          <div className="flex flex-col">
+
+          <div className="flex flex-col gap-1">
             <label>Email</label>
-            <input type="email" {...register("email")} className={inputStyle} />
+            <input
+              type="email"
+              {...register("email")}
+              placeholder="Your Email"
+              className={inputStyle}
+            />
           </div>
-          <div className="flex flex-col">
+
+          <div className="flex flex-col gap-1">
             <label>Subject</label>
             <input
               type="text"
               {...register("subject")}
+              placeholder="Subject"
               className={inputStyle}
             />
           </div>
-          <div className="flex flex-col">
+
+          <div className="flex flex-col gap-1">
             <label>Message</label>
-            <input
-              type="text"
+            <textarea
               {...register("message")}
-              className={inputStyle}
+              placeholder="Message"
+              className={`${inputStyle} min-h-[120px] resize-none`}
             />
           </div>
-          <Button variant="primaryButton" type="submit" className="py-5">
+
+          <Button 
+            variant="primaryButton" 
+            type="submit" 
+            className="py-5"
+          >
             Submit
           </Button>
         </form>
@@ -78,4 +177,5 @@ function ContactForm() {
     </div>
   );
 }
+
 export default ContactForm;
