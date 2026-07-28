@@ -14,22 +14,24 @@ function ServiceCard({
 }: any) {
   return (
     <section className=" h-fit w-full rounded-2xl bg-[var(--bg-section-tint)] shadow-[var(--shadow-md)] p-5 lg:p-10 text-justify">
-      <div className="flex flex-col gap-12 items-center h-full w-full lg:flex-row ">
+      <div className="flex flex-col gap-12 h-full w-full  ">
+              <h1 className=" text-3xl font-extrabold text-[var(--color-primary)] tracking-wider lg:text-5xl">
+            {item?.name}
+          </h1>
+        <div className="flex flex-col-reverse lg:flex-row justify-between gap-10 h-full w-full">
         {/* Left */}
         <div className=" flex flex-col gap-5 justify-start h-full w-full lg:w-2/3 ">
-          <h2 className="text-3xl lg:text-5xl font-bold text-[var(--color-primary)]">
-            {item?.name}
-          </h2>
 
-          <p className="text-sm lg:text-base font-semibold text-[var(--color-accent)] leading-8">
+
+          <p className="text-sm md::text-base font-semibold text-[var(--color-accent)] tracking-wider leading-8">
             {item?.title}
           </p>
 
-          <p className="text-sm lg:text-base text-[var(--text-muted)] leading-8 text-justify">
+          <p className="text-sm md:text-base text-[var(--text-muted)] leading-8  text-justify">
             {item?.description}
           </p>
 
-          <div className="space-y-3 pt-4 text-sm lg:text-base">
+          <div className="space-y-3 pt-4 text-sm md:text-base">
             {item?.phone && <div className="flex items-center gap-3">
               <Phone
                 size={20}
@@ -69,6 +71,7 @@ function ServiceCard({
             alt={item?.title}
             className="w-full h-full object-cover"
           />
+        </div>
         </div>
       </div>
     </section>

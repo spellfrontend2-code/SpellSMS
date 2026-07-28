@@ -8,7 +8,6 @@ function Hero() {
   return (
     <div className="w-full">
       <div className="flex flex-col-reverse lg:flex-row items-center gap-10">
-        {/* Left Content */}
         <div className="w-full lg:w-1/2 flex flex-col justify-center gap-6">
           <p className="text-sm md:text-base font-semibold text-[var(--text-muted)]">
             Step up your marketing game with Faster and Reliable SMS services
@@ -31,7 +30,6 @@ function Hero() {
           </Button>
         </div>
 
-        {/* Right Image */}
         <div className="w-full lg:w-1/2 flex justify-center">
           <img
             src={HeroPic}

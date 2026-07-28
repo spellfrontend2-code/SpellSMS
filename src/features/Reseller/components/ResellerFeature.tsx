@@ -6,7 +6,8 @@ function ResellerFeature({ features }: any) {
 
   return (
     <div className="h-full w-full">
-      <h1 className="text-center text-xl md:text-3xl font-extrabold text-[var(--color-primary)] tracking-wider">
+      <h1 className="text-center text-2xl lg:text-3xl font-extrabold text-[var(--color-primary)] tracking-wider">
+
         Spell SMS Reseller Features
       </h1>
 

@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
-import NavbarTest from "../../components/layout/NavbarTest";
+import NavbarSide from "../../components/layout/NavbarSide";
 
 function PublicLayout() {
   return (
@@ -15,7 +15,7 @@ function PublicLayout() {
 
         {/* Mobile Navbar */}
         <div className="block lg:hidden">
-          <NavbarTest />
+          <NavbarSide />
         </div>
 
         <main className="flex-1 w-full mx-auto bg-[var(--bg-page)]">

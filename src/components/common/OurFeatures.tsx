@@ -9,7 +9,7 @@ function OurFeatures() {
 
   return (
     <div className="flex flex-col w-full  text-justify">
-      <div className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-wider text-[var(--color-primary)]">
+      <div className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-wider text-[var(--color-primary)]">
         Our Features
       </div>
 

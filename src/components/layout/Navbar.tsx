@@ -14,12 +14,12 @@ function Navbar() {
           onClick={() => navigate("/")}
         />
       </div>
-      <div className="flex justify-between h-full w-[80%] ">
-        <div className="flex justify-between items-end h-full w-[80%] px-5">
+      <div className="flex gap-15 h-full w-[60%] ">
+        <div className="flex justify-center gap-20 items-end h-full w-[90%] px-15 ">
           {NavItems.map((navItem) => (
             <div
               key={navItem.name}
-              className="relative h-full group flex items-end"
+              className="relative h-full group flex items-end "
             >
               <NavLink
                 to={navItem.path}
@@ -36,7 +36,7 @@ function Navbar() {
 
               {navItem.name === "Services" && (
   <div className="absolute top-full left-0 pt-2 hidden group-hover:block z-50">
-    <div className="min-w-[220px] rounded-md bg-white shadow-lg border">
+    <div className="min-w-[220px]  bg-white shadow-lg ">
       {servicesList.map((service) => {
         const isActive = location.pathname.startsWith(service.path);
 

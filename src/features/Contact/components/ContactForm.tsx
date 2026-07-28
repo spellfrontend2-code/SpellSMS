@@ -58,6 +58,7 @@ function ContactForm() {
             className="
               mt-3
               text-sm 
+              md:text-base
               font-semibold 
               text-[var(--text-muted)] 
               tracking-wider
@@ -97,15 +98,15 @@ function ContactForm() {
                   <h1
                     className="
                       font-bold 
-                      text-lg
-                      lg:text-xl
+                      text-base
+md:text-lg
                       text-[var(--color-accent)]
                     "
                   >
                     {contact?.title}
                   </h1>
 
-                  <p className="text-sm lg:text-base">
+                  <p className="text-sm lg:text-base text-[var(--text-muted)]">
                     {contact?.info}
                   </p>
                 </div>

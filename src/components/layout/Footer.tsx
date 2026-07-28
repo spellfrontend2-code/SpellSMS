@@ -1,10 +1,8 @@
-// import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-// import { FaEnvelope, FaPhone, FaLocationDot } from "react-icons/fa6";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { FooterData, servicesList } from "../../constants/Navbar";
 import { useNavigate } from "react-router-dom";
 import { ContactData } from "../../constants/AboutUs";
-
+import { FaFacebookF, FaInstagram, FaLinkedin } from "react-icons/fa";
+import logo from "../../assets/logo.png";
 function Footer() {
   const navigate = useNavigate();
 
@@ -15,7 +13,7 @@ function Footer() {
         <div>
           <div className="h-10 mb-6">
             <img
-              src="/logo.png"
+              src={logo}
               alt="Spell SMS"
               className="h-full object-contain"
             />
@@ -28,16 +26,19 @@ function Footer() {
           </p>
 
           <div className="flex gap-4 mt-8">
-            <div className="w-11 h-11 rounded-md bg-gray-400/40 flex items-center justify-center hover:bg-[var(--color-primary)] cursor-pointer transition">
-              {/* <FaFacebookF className="text-2xl text-[#202020]" /> */}
+            <div className="w-11 h-11 rounded-full bg-gray-400/40 flex items-center justify-center hover:bg-[var(--color-primary)] 
+            cursor-pointer transition">
+              <FaFacebookF className="text-2xl text-white" />
             </div>
 
-            <div className="w-11 h-11 rounded-md bg-gray-400/40 flex items-center justify-center hover:bg-[var(--color-primary)] cursor-pointer transition">
-              {/* <FaInstagram className="text-2xl text-[#202020]" /> */}
+            <div className="w-11 h-11 rounded-full bg-gray-400/40 flex items-center justify-center hover:bg-[var(--color-primary)] 
+            cursor-pointer transition">
+              <FaInstagram className="text-2xl text-white" />
             </div>
 
-            <div className="w-11 h-11 rounded-md bg-gray-400/40 flex items-center justify-center hover:bg-[var(--color-primary)] cursor-pointer transition">
-              {/* <FaLinkedinIn className="text-2xl text-[#202020]" /> */}
+            <div className="w-11 h-11 rounded-full bg-gray-400/40 flex items-center justify-center hover:bg-[var(--color-primary)] 
+            cursor-pointer transition">
+              <FaLinkedin className="text-2xl text-white" />
             </div>
           </div>
         </div>

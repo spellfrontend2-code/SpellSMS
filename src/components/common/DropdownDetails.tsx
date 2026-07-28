@@ -8,7 +8,7 @@ function DropdownDetails({ feature, index, open, setOpen }: any) {
       }`}
       onClick={() => setOpen(open === index ? null : index)}
     >
-      <div className="flex items-center justify-between text-sm lg:text-base font-semibold text-[var(--text-muted)] tracking-wider">
+      <div className="flex items-center justify-between text-sm md:text-base font-semibold text-[var(--text-muted)] tracking-wider">
         {feature.title}
 
         <ChevronDown
@@ -20,7 +20,7 @@ function DropdownDetails({ feature, index, open, setOpen }: any) {
 
       {open === index && (
         <div className="mt-4 max-h-[120px] overflow-y-auto scrollbar-thin scrollbar-thumb-[var(--text-muted)] scrollbar-track-gray-100">
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm  md:text-base text-[var(--text-muted)]">
             {feature.description}
           </p>
         </div>

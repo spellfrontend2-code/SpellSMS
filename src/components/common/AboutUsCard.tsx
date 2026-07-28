@@ -33,7 +33,8 @@ function AboutUsCard({ aboutData }: any) {
             dangerouslySetInnerHTML={{ __html: title }}
           />
 
-          <div className="flex flex-col gap-4 text-sm sm:text-base text-justify text-[var(--text-muted)]">
+          <div className="flex flex-col gap-4 text-sm md:text-base text-justify text-[var(--text-muted)]">
+
             {paragraphs.map((paragraph: string, index: number) => (
               <p key={index}>
                 {paragraph}

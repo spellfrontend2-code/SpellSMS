@@ -33,7 +33,8 @@ function GetQuotation() {
 
   return (
     <div className="flex flex-col  h-[650px] w-full gap-5 bg-[var(--bg-section-tint)] p-5 md:p-20 rounded-xl">
-      <h1 className="h-[10%]  text-center text-3xl lg:text-4xl font-extrabold text-[var(--color-primary)] tracking-wider">
+      <h1 className="h-[10%]  text-center text-2xl lg:text-3xl font-extrabold text-[var(--color-primary)] tracking-wider">
+
         Get Quotation
       </h1>
       <form
@@ -100,11 +101,11 @@ function GetQuotation() {
           className={inputStyle}
         /></div>
 
-        <Button
-          variant="primaryButton"
-          type="submit"
-          className="py-5 px-30 w-[120px]"
-        >
+          <Button 
+            variant="primaryButton" 
+            type="submit" 
+            className="py-5 w-[180px]"
+          >
           Get Quotation
         </Button>
       </form>

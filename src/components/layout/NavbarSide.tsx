@@ -5,13 +5,16 @@ import { Button } from "../ui/button";
 import { NavItems, servicesList } from "../../constants/Navbar";
 import { NavLink, useNavigate } from "react-router-dom";
 import logo from "../../assets/logo.png";
-function NavbarTest()
+function NavbarSide()
 {
     const navigate = useNavigate();
 const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 const [isServicesOpen, setIsServicesOpen] = useState(false);
 
 const location = useLocation();
+const isServicesActive =
+  location.pathname === "/services" ||
+  location.pathname.startsWith("/services/");
 return (
     <><div className="flex items-center justify-between h-[60px] px-4 bg-[var(--bg-header)]">
   <img src={logo} alt="Logo" className="h-10" />
@@ -49,41 +52,48 @@ return (
     {NavItems.map((item) => (
       <div key={item.name}>
         {item.name === "Services" ? (
-          <>
-            <button
-              onClick={() => setIsServicesOpen(!isServicesOpen)}
-              className="flex items-center justify-between w-full py-3 font-semibold"
-            >
-              Services
-              <ChevronDown
-                size={18}
-                className={`transition ${
-                  isServicesOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
+        <>
+  <button
+    onClick={() => {
+      setIsServicesOpen(!isServicesOpen);
+      navigate("/services");
+    }}
+    className={`flex items-center justify-between w-full py-3 font-semibold transition-colors ${
+      isServicesActive
+        ? "text-[var(--color-primary)]"
+        : "text-[var(--text-muted)] hover:text-[var(--color-primary)]"
+    }`}
+  >
+    Services
+    <ChevronDown
+      size={18}
+      className={`transition-transform ${
+        isServicesOpen ? "rotate-180" : ""
+      }`}
+    />
+  </button>
 
-            {isServicesOpen && (
-              <div className="pl-4">
-                {servicesList.map((service) => (
-                  <p
-                    key={service.slug}
-                    onClick={() => {
-                      navigate(service.path);
-                      setIsSidebarOpen(false);
-                    }}
-                    className={`cursor-pointer py-2 ${
-                      location.pathname.startsWith(service.path)
-                        ? "text-[var(--color-primary)]"
-                        : ""
-                    }`}
-                  >
-                    {service.name}
-                  </p>
-                ))}
-              </div>
-            )}
-          </>
+  {isServicesOpen && (
+    <div className="pl-4">
+      {servicesList.map((service) => (
+        <p
+          key={service.slug}
+          onClick={() => {
+            navigate(service.path);
+            setIsSidebarOpen(false);
+          }}
+          className={`cursor-pointer py-2 ${
+            location.pathname === service.path
+              ? "text-[var(--color-primary)]"
+              : "text-[var(--text-muted)]"
+          } hover:text-[var(--color-primary)]`}
+        >
+          {service.name}
+        </p>
+      ))}
+    </div>
+  )}
+</>
         ) : (
           <NavLink
             to={item.path}
@@ -92,9 +102,9 @@ return (
               `block py-3 font-semibold ${
                 isActive
                   ? "text-[var(--color-primary)]"
-                  : "text-[var(--text-body)]"
-              }`
-            }
+                  : "text-[var(--text-muted)]"
+              } hover:text-[var(--color-primary)] `
+          }
           >
             {item.name}
           </NavLink>
@@ -113,4 +123,4 @@ return (
 </>
 )
 }
-export default NavbarTest
+export default NavbarSide
