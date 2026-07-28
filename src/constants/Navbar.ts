@@ -1,4 +1,8 @@
-export const NavItems = [
+interface NavItems {
+  name: string;
+  path: string;
+}
+export const NavItems: NavItems[] = [
   {
     name: "Home",
     path: "/",
@@ -20,7 +24,16 @@ export const NavItems = [
     path: "/contact",
   },
 ];
-export const servicesList = [
+
+interface ServicesList {
+  name: string;
+  path: string;
+  slug: string;
+  title: string;
+  description: string;
+}
+
+export const servicesList: ServicesList[] = [
   {
     name: "Bulk SMS",
     path: "/services/bulk-sms",
@@ -71,7 +84,12 @@ export const servicesList = [
   },
 ];
 
-export const FooterData = [
+interface FooterData {
+  name: string;
+  path: string;
+}
+
+export const FooterData: FooterData[] = [
   {
     name: "About Us",
     path: "/about",

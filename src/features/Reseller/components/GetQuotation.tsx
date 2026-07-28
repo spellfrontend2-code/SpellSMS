@@ -1,17 +1,9 @@
 import { useForm } from "react-hook-form";
 import { Button } from "../../../components/ui/button";
 import { inputStyle } from "../../../styles/inputStyle";
+import type { QuotationForm } from "../types/GetQuotation";
 
-interface QuotationForm {
-  companyName: string;
-  customerName: string;
-  telephone: string;
-  mobile: string;
-  email: string;
-  address: string;
-  subject: string;
-  numberOfSMS: number;
-}
+
 
 function GetQuotation() {
   const { register, handleSubmit } = useForm<QuotationForm>({

@@ -2,9 +2,10 @@ import { useForm } from "react-hook-form";
 import { Button } from "../../../components/ui/button";
 import { ContactData } from "../../../constants/AboutUs";
 import { inputStyle } from "../../../styles/inputStyle";
+import type { ContactForm } from "../types/ContactForm";
 
 function ContactForm() {
-  const { register, handleSubmit } = useForm({
+  const { register, handleSubmit } = useForm<ContactForm>({
     defaultValues: {
       name: "",
       email: "",
@@ -13,7 +14,7 @@ function ContactForm() {
     },
   });
 
-  const onSubmit = (data: any) => {
+  const onSubmit = (data: ContactForm) => {
     console.log(data);
   };
 

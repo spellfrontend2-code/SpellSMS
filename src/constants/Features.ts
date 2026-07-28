@@ -1,4 +1,4 @@
-export const FeaturesData=[
+export const FeaturesData: string[]=[
 "System allows for easy import of number lists.",
 "Full sent report under SMS history, Delivery Report.",
 "Advanced number management like contacts group.",

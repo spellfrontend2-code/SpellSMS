@@ -9,16 +9,26 @@ import {
   Briefcase,
   User,
   Landmark,
+  type LucideIcon,
 } from "lucide-react";
  
-// ---------- Data (as provided) ----------
-export const WhyChooseUsData = [
+interface WhyChooseUsData {
+  name: string;
+  icon: LucideIcon;
+}
+export const WhyChooseUsData: WhyChooseUsData[] = [
   { name: "Fast and Reliable", icon: Zap },
   { name: "Affordable", icon: DollarSign },
   { name: "24/7 Support", icon: Headphones },
 ];
- 
-export const ServicesWeOfferData = [
+
+interface ServicesWeOfferData {
+  name: string;
+  icon: LucideIcon;
+  description: string;
+}
+
+export const ServicesWeOfferData: ServicesWeOfferData[] = [
   {
     name: "SMS",
     icon: MessageSquare,
@@ -36,13 +46,31 @@ export const ServicesWeOfferData = [
   },
 ];
  
-export const WhoCanUseData = [
+interface WhoCanUseData {
+  name: string;
+  icon: LucideIcon;
+  services: string[];
+}
+
+export const WhoCanUseData: WhoCanUseData[] = [
   { name: "Business", icon: Briefcase, services: ["SMS", "Email", "Voice"] },
   { name: "Personal", icon: User, services: ["SMS", "Email", "Voice"] },
   { name: "Government", icon: Landmark, services: ["SMS", "Email", "Voice"] },
 ];
  
-export const ServiceDetail = {
+interface ServiceDetail {
+  image: string;
+  name: string;
+  title: string;
+  description: string;
+  phone: string;
+  email: string;
+  features: {
+    title: string;
+    description: string;
+  }[];
+}
+export const ServiceDetail: ServiceDetail = {
   image: reseller,
   name: "Reseller",
   title:

@@ -1,4 +1,8 @@
-export const faqData = [
+interface FAQ {
+  title: string;
+  description: string;
+}
+export const faqData: FAQ[] = [
   {
     title: "What is Spell SMS?",
     description:
